@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-brown antialiased;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-brown;
+  }
+
+  /* Foco visível e acessível em toda navegação por teclado */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold-dark;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto max-w-content px-5 md:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+}
