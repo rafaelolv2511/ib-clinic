@@ -26,11 +26,13 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
-        rolou ? "bg-cream/95 shadow-[0_1px_0_rgba(214,172,100,0.25)] backdrop-blur" : "bg-cream"
+      className={`sticky top-0 z-40 bg-brown transition-colors duration-300 md:bg-cream ${
+        rolou
+          ? "md:bg-cream/95 md:shadow-[0_1px_0_rgba(214,172,100,0.25)] md:backdrop-blur"
+          : "md:bg-cream"
       }`}
     >
-      <div className="mx-auto flex max-w-content items-center justify-between px-5 py-3.5 md:px-8">
+      <div className="relative mx-auto flex max-w-content items-center justify-center px-5 py-3.5 md:justify-between md:px-8">
         <Link href="/" aria-label={`${site.nome} — página inicial`} className="flex items-center">
           <Image
             src={site.logo}
@@ -72,7 +74,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setAberto((v) => !v)}
-          className="text-brown md:hidden"
+          className="absolute right-5 top-1/2 -translate-y-1/2 text-cream md:hidden"
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
           aria-expanded={aberto}
         >
@@ -83,14 +85,14 @@ export default function Header() {
       {aberto && (
         <nav
           aria-label="Navegação mobile"
-          className="border-t border-gold/15 bg-cream px-5 pb-6 pt-2 md:hidden"
+          className="border-t border-cream/15 bg-brown px-5 pb-6 pt-2 md:hidden"
         >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setAberto(false)}
-              className="block border-b border-gold/10 py-3.5 text-[13px] font-medium uppercase tracking-[0.16em] text-brown-soft"
+              className="block border-b border-cream/10 py-3.5 text-[13px] font-medium uppercase tracking-[0.16em] text-cream/80"
             >
               {link.label}
             </Link>

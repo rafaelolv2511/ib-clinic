@@ -2,7 +2,6 @@ import Image from "next/image";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { site, sobre } from "@/data/site-content";
-import { linkWhatsApp } from "@/lib/whatsapp";
 
 export default function SobreProfissional() {
   const p = site.profissional;
@@ -33,7 +32,7 @@ export default function SobreProfissional() {
             </p>
           </div>
           <div className="mt-8">
-            <Button href={linkWhatsApp()} variant="secundario" external>
+            <Button href="/sobre" variant="secundario">
               Conhecer mais
             </Button>
           </div>
